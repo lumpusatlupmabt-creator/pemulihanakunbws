@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BWS Mobile - Masa Depan Finansial</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Frame Layar Mobile */
+    .phone-screen {
+      width: 100%;
+      max-width: 412px;
+      height: 100vh;
+      max-height: 860px;
+      background-color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Latar Belakang Biru Atas dengan Potongan V di Bawah */
+    .blue-v-header {
+      position: relative;
+      width: 100%;
+      height: 67%;
+      background: linear-gradient(180deg, #1d9bf0 0%, #0d7be5 55%, #0866d6 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 98%, 0 58%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 16%;
+      z-index: 2;
+    }
+
+    /* Teks Judul Utama */
+    .headline {
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.28;
+      text-align: center;
+      padding: 0 28px;
+      letter-spacing: -0.3px;
+      z-index: 3;
+      animation: fadeDownIn 0.85s ease-out forwards;
+    }
+
+    /* Kontainer Maskot WON & Layar Futuristik */
+    .mascot-stage {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin-top: 12px;
+      z-index: 4;
+      animation: mascotFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Animasi Kedipan Mata & Anggukan Kepala Halus */
+    .head-tilt {
+      transform-origin: 145px 180px;
+      animation: headBob 4.2s ease-in-out infinite;
+    }
+
+    /* Animasi Layar/Perangkat Melengkung Melayang & Berkilau */
+    .holo-device {
+      transform-origin: 245px 155px;
+      animation: deviceHover 2.8s ease-in-out infinite;
+    }
+
+    .holo-sheen {
+      animation: sheenSweep 3.4s ease-in-out infinite;
+    }
+
+    /* Area Tombol Bawah */
+    .action-section {
+      position: relative;
+      z-index: 5;
+      padding: 0 32px 54px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      animation: fadeUpIn 0.9s ease-out 0.2s both;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: #166fe5;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 17px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 111, 229, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #115cc2;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(22, 111, 229, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .link-secondary {
+      color: #0f172a;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      cursor: pointer;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .link-secondary:hover {
+      color: #166fe5;
+    }
+
+    /* --- KEYFRAMES ANIMASI --- */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes headBob {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-2deg); }
+    }
+
+    @keyframes deviceHover {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2.5deg); }
+    }
+
+    @keyframes sheenSweep {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.65; }
+    }
+
+    @keyframes fadeDownIn {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-screen">
+    <!-- Header Biru Berbentuk V dengan Judul & Maskot -->
+    <div class="blue-v-header">
+      <h1 class="headline">
+        Masa depan<br />
+        finansial ada disini<br />
+        siapkah Anda?
+      </h1>
+
+      <div class="mascot-stage">
+        <svg viewBox="0 0 320 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="suitBlue" x1="80" y1="50" x2="210" y2="270" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#42a5ff" />
+              <stop offset="55%" stop-color="#1171eb" />
+              <stop offset="100%" stop-color="#074bb5" />
+            </linearGradient>
+            <linearGradient id="helmetGlow" x1="100" y1="60" x2="170" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="faceWhite" cx="45%" cy="40%" r="62%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="78%" stop-color="#f1f5f9" />
+              <stop offset="100%" stop-color="#cbd5e1" />
+            </radialGradient>
+            <linearGradient id="scarfRed" x1="90" y1="190" x2="195" y2="215" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ef4444" />
+              <stop offset="100%" stop-color="#991b1b" />
+            </linearGradient>
+            <linearGradient id="glassScreen" x1="220" y1="45" x2="295" y2="185" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0f294a" stop-opacity="0.92" />
+              <stop offset="50%" stop-color="#1e497a" stop-opacity="0.82" />
+              <stop offset="100%" stop-color="#0b223d" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="glassEdge" x1="230" y1="40" x2="285" y2="185" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#93c5fd" />
+              <stop offset="50%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+            <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#03255c" flood-opacity="0.28" />
+            </filter>
+          </defs>
+
+          <g filter="url(#dropShadow)">
+            <path d="M104 202 C95 232 102 268 128 282 C152 294 182 284 192 254 C198 234 192 212 182 200 Z" fill="url(#suitBlue)" />
+            <rect x="122" y="218" width="44" height="28" rx="12" transform="rotate(-12 122 218)" fill="#38bdf8" opacity="0.85" />
+            <circle cx="163" cy="222" r="11" fill="#ffffff" opacity="0.92" />
+            <text x="137" y="264" fill="#e0f2fe" font-size="14" font-weight="800" letter-spacing="0.6" transform="rotate(-12 137 264)">WON</text>
+            <path d="M178 202 C202 202 222 192 236 176 L248 192 C230 214 202 222 176 218 Z" fill="url(#suitBlue)" />
+            <path d="M106 196 Q145 208 184 194 L182 206 Q145 218 106 207 Z" fill="url(#scarfRed)" />
+            <path d="M110 202 L94 212 L106 220 Z" fill="#dc2626" />
+            <path d="M178 200 L196 208 L184 218 Z" fill="#b91c1c" />
+
+            <g class="head-tilt">
+              <path d="M84 88 C78 64 95 54 114 66 Z" fill="#3898ff" />
+              <path d="M178 65 C196 54 212 63 206 86 Z" fill="#0d6ce0" />
+              <rect x="74" y="60" width="142" height="142" rx="64" fill="url(#suitBlue)" />
+              <ellipse cx="132" cy="76" rx="42" ry="13" transform="rotate(-6 132 76)" fill="url(#helmetGlow)" />
+              <path d="M124 66 Q146 64 168 68" stroke="#062863" stroke-width="5" stroke-linecap="round" />
+              <rect x="92" y="84" width="108" height="96" rx="44" fill="url(#faceWhite)" />
+              <ellipse cx="122" cy="118" rx="11.5" ry="16.5" fill="#1e1815" />
+              <circle cx="118" cy="111" r="4" fill="#ffffff" />
+              <path d="M158 117 Q172 108 185 117" stroke="#1e1815" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <path d="M126 144 Q146 147 166 139 C166 157 155 166 145 166 C134 166 126 156 126 144 Z" fill="#1e1815" />
+              <path d="M135 161 Q146 154 157 160 C153 166 139 166 135 161 Z" fill="#ef4444" />
+            </g>
+
+            <g class="holo-device">
+              <path
+                d="M258 42 C242 54 236 74 238 96 C240 116 226 136 224 156 C222 170 232 180 248 182 L274 176 C286 164 292 128 292 92 C292 62 284 44 272 38 Z"
+                fill="url(#glassScreen)"
+                stroke="url(#glassEdge)"
+                stroke-width="2.5"
+              />
+              <path
+                class="holo-sheen"
+                d="M262 50 C250 62 246 80 248 98 C250 116 238 134 236 152 L254 150 C256 132 266 114 264 96 C262 78 266 62 274 52 Z"
+                fill="#7dd3fc"
+              />
+              <path
+                d="M222 174 C228 164 236 156 242 158 C246 160 242 168 240 171 C248 168 256 169 258 176 C260 184 248 194 234 195 C225 196 220 186 222 174 Z"
+                fill="url(#faceWhite)"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah: Tombol Aksi -->
+    <div class="action-section">
+      <button id="btnRegister" class="btn-primary" onclick="pindahKeNikKtp('daftar')">
+        Saya belum memiliki akun BWS Mobile / atau pulihkan akun
+      </button>
+      <a class="link-secondary" onclick="pindahKeNikKtp('masuk')">
+        Saya sudah memiliki akun BWS Mobile
+      </a>
+    </div>
+  </div>
+
+  <!-- Script Navigasi Otomatis ke nikktp.html -->
+  <script>
+    function pindahKeNikKtp(modeAksi) {
+      const btn = document.getElementById("btnRegister");
+      btn.disabled = true;
+      btn.innerText = "Mengalihkan nikktp.html...";
+
+      if (modeAksi) {
+        sessionStorage.setItem("aksi_bws", modeAksi);
+      }
+
+      window.location.href = "nikktp.html";
+    }
+  </script>
+
+</body>
+</html>
